@@ -4,8 +4,11 @@ with open('State.json') as f:
     data=json.load(f)
 
 for state in data['states']:
-    print(state['name'])
+    del state['region']
+    print(state['name'], state['capital'])
 
+with open('new_region.json','w') as f:
+    json.dump('region',f)
 
 
 
