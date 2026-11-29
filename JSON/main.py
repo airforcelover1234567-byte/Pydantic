@@ -1,52 +1,37 @@
 import json
 
-people_string='''
+people_string = '''
 {
-    "employees": [
+    "people": [
         {
-            "id": 101,
-            "name": "John Smith",
-            "age": 28,
-            "department": "Engineering",
-            "skills": ["Python", "SQL", "Django"],
-            "is_full_time": true,
-            "salary": 75000
+            "name": "John",
+            "age": 25,
+            "city": "New York",
+            "has_license": true
         },
         {
-            "id": 102,
-            "name": "Sarah Johnson",
-            "age": 32,
-            "department": "Data Science",
-            "skills": ["Python", "Machine Learning", "Pandas"],
-            "is_full_time": true,
-            "salary": 85000
+            "name": "Sarah",
+            "age": 30,
+            "city": "London",
+            "has_license": true
         },
         {
-            "id": 103,
-            "name": "Michael Brown",
-            "age": 24,
-            "department": "Design",
-            "skills": ["Figma", "UI Design", "CSS"],
-            "is_full_time": false,
-            "salary": null
-        },
-        {
-            "id": 104,
-            "name": "Emily Davis",
-            "age": 29,
-            "department": "Engineering",
-            "skills": ["JavaScript", "React", "Node.js"],
-            "is_full_time": true,
-            "salary": 80000
+            "name": "Mike",
+            "age": 17,
+            "city": "Tokyo",
+            "has_license": false
         }
-    ],
-    "company": {
-        "name": "TechNova",
-        "location": "Bangalore",
-        "founded": 2015
-    }
+    ]
 }
 '''
+
 data = json.loads(people_string)
-print(type(data))
-print(data)
+print(type(data["people"]))
+# print(data)
+
+for person in data["people"]:
+    # print(person["name"])
+    del person["age"]
+
+new_string=json.dumps(data)
+print(new_string)
