@@ -9,7 +9,7 @@ class Subscription(BaseModel):
     @field_validator('plan')
     @classmethod
     def plan_check(cls,value):
-        if value.lower() not in "basic" or "pro" or "enterprise":
+        if value.lower() not in ["basic" or "pro" or "enterprise"]:
             raise ValueError("Enter a proper plan")
         return value
 
@@ -24,4 +24,4 @@ plan=str(input("Enter a plan: "))
 monthly_price=int(input("Enter the monthly price: "))
 months=int(input("Enter the month: "))
 discount=int(input("Enter the discount: "))
-user=Subscription(plan=plan)
+user=Subscription(plan=plan,monthly_price=monthly_price,months=months,discount=discount)
