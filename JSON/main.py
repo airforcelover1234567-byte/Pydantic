@@ -33,5 +33,5 @@ for person in data["people"]:
     # print(person["name"])
     del person["age"]
 
-new_string=json.dumps(data)
+new_string=json.dumps(data, indent=2)
 print(new_string)
