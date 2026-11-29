@@ -1,5 +1,47 @@
 import json
 
+with open('State.json') as f:
+    data=json.load(f)
+
+for state in data['states']:
+    print(state['name'])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # people_string = '''
 # {
 #     "people": [
