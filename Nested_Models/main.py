@@ -29,3 +29,10 @@ user=User(
     name="ROunak",
     address=my_address
 )
+my_comment=Comment(
+    id=1,
+    content="First Comment",
+    replies=[
+        Comment(id=2,content='reply1')
+    ]
+)
