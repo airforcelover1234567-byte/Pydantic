@@ -1,23 +1,16 @@
-from pydantic import BaseModel,field_validator,model_validator,computed_field
+from pydantic import BaseModel,field_validator,model_validator
 
-def menu():
-    print("EXPENSE SUMMARY")
+class Info(BaseModel):
+    name: str
+    birth_year: int
 
-class Check(BaseModel):
-    num: int
-    hotel_am: int
-    paid_by1: str
+    @model_validator(mode="after")
+    @classmethod
+    def verify(cls, value):
+        if 2026-value.birth_year>=18:
+            print("Verification Successfull!")
+        return value
 
-num=int(input("Enter number of people: "))
-group=[]
-for i in range(num):
-    val=str(input("Enter name: "))
-    group.append(val)  
-
-print("==EXPENSES==")
-print("1. Hotel")
-hotel_am=int(input("Enter the amount: "))
-paid_by1=str(input("Enter the name: "))
-if paid_by1 not in group:
-    print("This person is not in the group")
-
+name=str(input("Enter your name: "))
+user_year=int(input("Enter your birth year: "))
+user=Info(name=name,birth_year=user_year)
