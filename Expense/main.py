@@ -1,6 +1,12 @@
+from pydantic import BaseModel,field_validator,model_validator,computed_field
+
 def menu():
     print("EXPENSE SUMMARY")
 
+class Check(BaseModel):
+    num: int
+    hotel_am: int
+    paid_by1: str
 
 num=int(input("Enter number of people: "))
 group=[]
