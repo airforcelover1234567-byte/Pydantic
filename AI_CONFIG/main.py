@@ -50,6 +50,8 @@ menu()
 choice=int(input("Enter your choice: "))
 tools=None
 tool_list=["0.Web Searcher","1.Coding Agent","2.Security Agent","3.Research Agent","4.Generative Agent"]
+agent_tools=[]
+permissions=[]
 
 match choice:
     case 1:
@@ -64,7 +66,11 @@ match choice:
                 print(items)
             tool_choice=int(input("Enter your choice: "))
             tool_list.remove(tool_list[tool_choice])
+            agent_tools.append(tool_choice)
         memory=bool(input("Do you want your agen to have memory(True/False): "))
         max_steps=int(input("Enter max steps of agent: "))
+        for i in range(tool_no):
+            print(f"Do you give permission for {tool_list[tool_choice]}")
+            
 
 
