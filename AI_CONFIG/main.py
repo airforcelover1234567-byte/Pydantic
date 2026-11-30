@@ -21,6 +21,7 @@ choice=int(input("Enter choice: "))
 class Agent_Config(BaseModel):
     agent_id: int
     name: str
+    tool_no: int
     tools: List[int]
     perms: List[str]
     memory: bool
@@ -31,6 +32,20 @@ class Agent_Config(BaseModel):
     def neg_step(cls,value):
         if value<0:
             raise ValueError("Value cannot be negative")
+        return value
+
+    @field_validator("name")
+    @classmethod
+    def string_check(cls,value):
+        if not value:
+            raise ValueError("Name of Agent cannot be empty")
+        return value
+
+    @field_validator("tool_no")
+    @classmethod
+    def invalid_tool(clas,value):
+        if value>4 or value<1:
+            raise ValueError("Invalid Tool")
         return value
 
 match choice:
