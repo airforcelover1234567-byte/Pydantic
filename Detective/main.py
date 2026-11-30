@@ -28,6 +28,7 @@ class Case(BaseModel):
     status: bool
 
 retry=None
+cases=[]
 retry=int(input("Do you want to retry(1.Yes,2.No): "))
 while(retry==1):
     retry=int(input("Do you want to retry(1.Yes,2.No): "))
@@ -47,5 +48,6 @@ while(retry==1):
             status=True
             case1=Case(case_id=case_id,case_name=case_name,location=location,description=description,
                     detective=detective,priority=priority_choice,status=status)
-            with open("case1.json","w") as f:
-                data=json.dump(case1.model_dump_json(),f,indent=2)
+            cases.append[case1.model_dump()]
+            with open("cases.json","r") as f:
+                json.load(cases)
