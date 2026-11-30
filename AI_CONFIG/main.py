@@ -14,15 +14,12 @@ def menu():
 
 def tool_menu():
     print("TOOLS")
-    print("1.Web Searcher")
-    print("2.Coding Agent")
-    print("3.Security Agent")
-    print("4.Research Agent")
 
 class Agent(BaseModel):
     agent_id: int
     name: str
     description: str
+    tool_no: int
     tools: List[int]
     perms: List[int]
     memory: bool
@@ -42,8 +39,17 @@ class Agent(BaseModel):
             raise ValueError("Max steps cannot be in negative")
         return v
 
+    @field_validator("tool_no")
+    @classmethod
+    def tool_no_check(cls,v):
+        if v>5:
+            raise ValueError("The number of tools are 5")
+        return v
+
 menu()
 choice=int(input("Enter your choice: "))
+tools=None
+tool_choices=["1.Web Searcher","2.Coding Agent","3.Security Agent","4.Research Agent","5.Generative Agent"]
 
 match choice:
     case 1:
@@ -51,4 +57,9 @@ match choice:
         agent_id=int(input("Enter Agent ID: "))
         name=str(input("Enter name: "))
         description=str(input("Describe what your agent will do: "))
+        tool_no=print("How many tools you want in your agent: ")
+        for i in range(tool_no):
+            tool_menu()
+            tool_choice=int(input("Enter your choice: "))
+
 
