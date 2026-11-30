@@ -23,5 +23,5 @@ user=User(
     price= 10.99
 )
 
-with open("chodon.json") as f:
-    json.dump(user.model_user_dump())
+with open("chodon.json","w") as f:
+    data=json.dump(user.model_dump_json(),f,indent=4)
