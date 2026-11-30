@@ -49,7 +49,7 @@ class Agent(BaseModel):
 menu()
 choice=int(input("Enter your choice: "))
 tools=None
-tool_choices=["1.Web Searcher","2.Coding Agent","3.Security Agent","4.Research Agent","5.Generative Agent"]
+tool_list=["0.Web Searcher","1.Coding Agent","2.Security Agent","3.Research Agent","4.Generative Agent"]
 
 match choice:
     case 1:
@@ -57,9 +57,14 @@ match choice:
         agent_id=int(input("Enter Agent ID: "))
         name=str(input("Enter name: "))
         description=str(input("Describe what your agent will do: "))
-        tool_no=print("How many tools you want in your agent: ")
+        tool_no=int(input("How many tools you want in your agent: "))
         for i in range(tool_no):
             tool_menu()
+            for items in tool_list:
+                print(items)
             tool_choice=int(input("Enter your choice: "))
+            tool_list.remove(tool_list[tool_choice])
+        memory=bool(input("Do you want your agen to have memory(True/False): "))
+        max_steps=int(input("Enter max steps of agent: "))
 
 
