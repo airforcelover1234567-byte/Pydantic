@@ -48,6 +48,6 @@ while(retry==1):
             status=True
             case1=Case(case_id=case_id,case_name=case_name,location=location,description=description,
                     detective=detective,priority=priority_choice,status=status)
-            cases.append[case1.model_dump()]
+            cases.append(case1.model_dump())
             with open("cases.json","r") as f:
                 json.load(cases)
