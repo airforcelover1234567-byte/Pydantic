@@ -1,4 +1,5 @@
 from pydantic import BaseModel,field_validator,model_validator
+import json
 
 def menu():
     print("DETECTIVE AGENCY SYSTEM")
@@ -26,6 +27,8 @@ class Case(BaseModel):
     priority: int
     status: bool
 
+retry=None
+retry=int(input("Do you want to retry(1.Yes,2.No): "))
 while(retry==1):
     retry=int(input("Do you want to retry(1.Yes,2.No): "))
     menu()
@@ -44,3 +47,5 @@ while(retry==1):
             status=True
             case1=Case(case_id=case_id,case_name=case_name,location=location,description=description,
                     detective=detective,priority=priority_choice,status=status)
+            with open("case1.json","w") as f:
+                data=json.dump(case1.model_dump_json(),f,indent=2)
