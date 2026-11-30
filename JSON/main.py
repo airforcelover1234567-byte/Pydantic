@@ -22,3 +22,10 @@ json_string="""{
     }
   ]
 }"""
+
+data=json.loads(json_string) #This helps to load json strings
+print(data["Students"][0])
+
+data["test"]=True
+new_string=json.dumps(data,indent=2,sort_keys=True)
+print(new_string)
