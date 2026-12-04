@@ -21,7 +21,6 @@ class Agent(BaseModel):
     description: str
     tool_no: int
     tools: List[int]
-    perms: List[int]
     memory: bool
     max_steps: int
 
@@ -52,6 +51,7 @@ tools=None
 tool_list=["0.Web Searcher","1.Coding Agent","2.Security Agent","3.Research Agent","4.Generative Agent"]
 agent_tools=[]
 permissions=[]
+Agents=[]
 
 match choice:
     case 1:
@@ -69,6 +69,15 @@ match choice:
             agent_tools.append(tool_choice)
         memory=bool(input("Do you want your agen to have memory(True/False): "))
         max_steps=int(input("Enter max steps of agent: "))
-        for i in range(tool_no):
-            print(f"Do you give permission for {tool_list[tool_choice]}")
+        user=Agent(
+            agent_id=agent_id,
+            name=name,
+            description=description,
+            tool_no=tool_no,
+            tools=agent_tools,
+            memory=memory,
+            max_steps=max_steps
+        )
+        Agents.append(user.model_dump)
+        
             
