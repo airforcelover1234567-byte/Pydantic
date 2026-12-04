@@ -13,9 +13,14 @@ class Message(BaseModel):
     def role_check(cls,v):
         if v.lower() not in ["system","user","assistant"]:
             raise ValueError("Invalid Value")
-        print("Please enter a proper value")
+        return v
 
 user_Message=Message(
-    role=data["messages"]["role"],
-    content=data["messages"]["content"]
+    role=data["messages"][0]["role"],
+    content=data["messages"][0]["content"]
 )
+
+class Gen_Config(BaseModel):
+    temperature: float
+    max_tokens: int
+    top_p: float
