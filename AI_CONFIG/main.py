@@ -1,5 +1,6 @@
 from pydantic import BaseModel,field_validator
 from typing import List
+import json
 
 def menu():
     print("AI AGENT MANAGEMENT SYSTEM")
@@ -53,31 +54,36 @@ agent_tools=[]
 permissions=[]
 Agents=[]
 
-match choice:
-    case 1:
-        print("========== CREATE NEW AGENT ==========")
-        agent_id=int(input("Enter Agent ID: "))
-        name=str(input("Enter name: "))
-        description=str(input("Describe what your agent will do: "))
-        tool_no=int(input("How many tools you want in your agent: "))
-        for i in range(tool_no):
-            tool_menu()
-            for items in tool_list:
-                print(items)
-            tool_choice=int(input("Enter your choice: "))
-            tool_list.remove(tool_list[tool_choice])
-            agent_tools.append(tool_choice)
-        memory=bool(input("Do you want your agen to have memory(True/False): "))
-        max_steps=int(input("Enter max steps of agent: "))
-        user=Agent(
-            agent_id=agent_id,
-            name=name,
-            description=description,
-            tool_no=tool_no,
-            tools=agent_tools,
-            memory=memory,
-            max_steps=max_steps
-        )
-        Agents.append(user.model_dump)
-        
+retry=int(input("Enter choice: "))
+
+while(retry==1):
+    match choice:
+        case 1:
+            print("========== CREATE NEW AGENT ==========")
+            agent_id=int(input("Enter Agent ID: "))
+            name=str(input("Enter name: "))
+            description=str(input("Describe what your agent will do: "))
+            tool_no=int(input("How many tools you want in your agent: "))
+            for i in range(tool_no):
+                tool_menu()
+                for items in tool_list:
+                    print(items)
+                tool_choice=int(input("Enter your choice: "))
+                tool_list.remove(tool_list[tool_choice])
+                agent_tools.append(tool_choice)
+            memory=bool(input("Do you want your agen to have memory(True/False): "))
+            max_steps=int(input("Enter max steps of agent: "))
+            user=Agent(
+                agent_id=agent_id,
+                name=name,
+                description=description,
+                tool_no=tool_no,
+                tools=agent_tools,
+                memory=memory,
+                max_steps=max_steps
+            )
+            Agents.append(user.model_dump)
+            with open("agents.json","r") as file:
+                json.dump(Agents, file)
+
             
