@@ -1,7 +1,7 @@
 from pydantic import BaseModel,Field,field_validator
 import json
 
-with open("llm.json","w") as f:
+with open("program.json","r") as f:
     data=json.load(f)
 
 class Message(BaseModel):
@@ -11,7 +11,7 @@ class Message(BaseModel):
     @field_validator("role")
     @classmethod
     def role_check(cls,v):
-        if v.lower() !=("system","user","assistant"):
+        if v.lower() not in ["system","user","assistant"]:
             raise ValueError("Invalid Value")
         print("Please enter a proper value")
 
