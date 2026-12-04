@@ -1,5 +1,5 @@
 {
-    "model": "my-llm-v1",
+    "model": "",
     "prompt": "Explain transformers",
     "temperature": 0.7
 }

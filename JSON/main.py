@@ -10,3 +10,9 @@ class InterferenceRequest(BaseModel):
     prompt: str =Field(...,min_length=5)
     temperature: float =Field(...,gt=0
                               ,le=2)
+
+user=InterferenceRequest(
+    model=data["model"],
+    prompt=data["prompt"],
+    temperature=data["temperature"]
+)
