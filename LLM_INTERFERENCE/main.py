@@ -49,4 +49,4 @@ full_model=Interference_Request(
     max_tokens=data["generation_config"]["max_tokens"],
     top_p=data["generation_config"]["top_p"]
 )
-)
+) 
