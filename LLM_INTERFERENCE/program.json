@@ -3,16 +3,24 @@
     "messages": [
         {
             "role": "system",
-            "content": "You are a helpful AI assistant."
+            "content": "You are a helpful AI assistant. Explain technical concepts clearly and accurately."
         },
         {
             "role": "user",
-            "content": "Explain how transformers work."
+            "content": "Explain how transformers work in deep learning."
+        },
+        {
+            "role": "assistant",
+            "content": "Transformers are neural network architectures that use attention mechanisms to process information."
+        },
+        {
+            "role": "user",
+            "content": "What is self-attention?"
         }
     ],
     "generation_config": {
         "temperature": 0.7,
-        "max_tokens": 406,
+        "max_tokens": 500,
         "top_p": 0.9
     }
 }
