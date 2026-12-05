@@ -12,7 +12,7 @@
     ],
     "generation_config": {
         "temperature": 0.7,
-        "max_tokens": 500,
+        "max_tokens": 406,
         "top_p": 0.9
     }
 }

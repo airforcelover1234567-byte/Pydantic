@@ -21,6 +21,12 @@ user_Message=Message(
 )
 
 class Gen_Config(BaseModel):
-    temperature: float
-    max_tokens: int
-    top_p: float
+    temperature: float=Field(..., ge=0,le=2)
+    max_tokens: int=Field(...,ge=1,le=4096)
+    top_p: float=Field(...,gt=0,lt=1)
+
+user_gen_congig=Gen_Config(
+    temperature=data["generation_config"]["temperature"],
+    max_tokens=data["generation_config"]["max_tokens"],
+    top_p=data["generation_config"]["top_p"]
+)
