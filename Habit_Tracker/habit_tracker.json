@@ -1,8 +1,8 @@
-[
+
   {
-    "excercise": "false",
-    "study_hours": 6,
-    "code_hours": 1,
-    "date": "6.12.26"
+    "exercise": "true",
+    "study_hours": 2,
+    "code_hours": 2,
+    "date": "5.12.26"
   }
-]
+ 
